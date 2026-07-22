@@ -1,0 +1,5 @@
+ses_id,ses_class,ses_rank,income_band_min,income_band_max,description
+1,Lower,1,0,7500,Lower income bracket - subsistence level
+2,Working,2,7501,20000,Working class - stable employment
+3,Middle,3,20001,50000,Middle class - professional and semi-professional
+4,Upper,4,50001,999999,Upper income - high earning professionals

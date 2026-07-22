@@ -1,139 +1,86 @@
 # South African Fuel Preference Analysis
 
-Statistical and mathematical modelling of fuel type preference (Petrol vs Diesel) across 10 South African individuals, stratified by income, socio-economic status, vehicle type, and driving behaviour.
+## Database Setup
 
----
+This project uses SQLite for storing fuel preference and vehicle data. Rather than committing binary database files to Git, the database is generated locally from version-controlled schema and seed data files.
 
-## Overview
+### Quick Start
 
-This is the most analytically thorough script in the repository. It goes well beyond descriptive statistics — running inferential tests, building a logistic regression classifier, computing a Fuel Burden Index, and generating a 10-panel visualisation dashboard.
-
-The central question: **what actually predicts whether a South African chooses petrol or diesel?**
-
-Answer: vehicle segment and kilometres driven per month are stronger predictors than income alone.
-
----
-
-## Dataset
-
-10 individuals across 5 provinces, representative of South Africa's income and occupational spread:
-
-| Name | Province | Occupation | Income (ZAR) | Fuel Type |
-|---|---|---|---|---|
-| Thabo Mokoena | Gauteng | Software Engineer | R38,000 | Petrol |
-| Ayanda Dlamini | KZN | Nurse | R14,500 | Petrol |
-| Pieter van Wyk | Western Cape | Farm Owner | R95,000 | Diesel |
-| Nomsa Zulu | Limpopo | Teacher | R18,000 | Diesel |
-| Rashid Hendricks | Western Cape | Logistics Manager | R52,000 | Diesel |
-| Lerato Sithole | Gauteng | Call Centre Agent | R9,800 | Petrol |
-| Johan Pretorius | Free State | Retired Farmer | R22,000 | Diesel |
-| Zanele Nkosi | Mpumalanga | Domestic Worker | R6,500 | Petrol |
-| Priya Naidoo | KZN | Pharmacist | R42,000 | Petrol |
-| Sipho Mahlangu | Gauteng | Uber Driver | R11,200 | Petrol |
-
-Split: 6 petrol (60%), 4 diesel (40%)
-
----
-
-## Analysis Sections
-
-### Section 2 — Descriptive Statistics
-Full summary stats (mean, std, min/max, quartiles) for all numeric variables, grouped by fuel type.
-
-### Section 3 — Statistical Tests
-
-| Test | Variables | Purpose |
-|---|---|---|
-| Mann-Whitney U | Income ~ Fuel Type | Non-parametric income comparison |
-| Point-Biserial Correlation | Fuel (binary) ~ Income | Directional income-fuel association |
-| Pearson Correlation Matrix | 8 numeric variables | Full cross-variable correlation |
-| Chi-Square | Car Segment ~ Fuel Type | Categorical independence test |
-| Independent T-Test | Fuel % of income ~ SES group | Burden disparity test |
-| Spearman Rank Correlation | Income ~ Fuel Spend | Rank-based association |
-
-### Section 4 — Mathematical Modelling
-
-**Logistic Regression** — predicts fuel type (Diesel=1, Petrol=0) using:
-- Monthly income
-- SES score (ordinal 1–4)
-- Kilometres per month
-- Car age (years)
-
-Features standardised with `StandardScaler`. Training accuracy reported at runtime.
-
-**OLS Linear Regression** — `Income → Fuel Spend`
-- Model: `FuelSpend = intercept + slope × Income`
-- R² reported; every R10,000 income increase adds ~R slope/10,000 per month in fuel spend
-
-**Fuel Burden Index (FBI)** — `FBI = (FuelSpend / Income) × 100`
-- > 10%: High burden (red)
-- 5–10%: Moderate (orange)
-- < 5%: Low (green)
-
-**Cost Efficiency Model** — `ZAR per km = FuelSpend / Km_Per_Month`
-
-### Section 5 — Visualisations (10-panel dashboard)
-
-Saved as `sa_fuel_analysis.png`:
-
-1. Monthly income by individual (coloured by fuel type)
-2. Fuel burden (% of income) by SES class
-3. Fuel type preference pie chart
-4. Income vs fuel spend scatter + OLS regression line
-5. Cost per km bar chart (horizontal)
-6. Pearson correlation heatmap (8 × 8)
-7. SES class vs fuel type grouped bar
-8. Monthly km driven boxplot by fuel type
-9. Fuel Burden Index per individual
-10. Car segment vs fuel type grouped bar
-
----
-
-## Key Findings
-
-**Finding 1** — 60% petrol, 40% diesel. Matches national SA trends where petrol dominates personal vehicles and diesel dominates working/commercial.
-
-**Finding 2** — Diesel drivers earn more on average, but the driver is occupation and vehicle type, not luxury preference. Farmers, logistics managers, and bakkie owners need diesel functionally.
-
-**Finding 3** — Lower/Working class individuals spend a disproportionate share of income on fuel. Zanele (Domestic Worker) has the highest FBI of any individual in the sample.
-
-**Finding 4** — Vehicle segment is the clearest predictor: every bakkie in the sample runs diesel; every hatchback runs petrol.
-
-**Finding 5** — Income explains a moderate share of fuel spend variance (R² at runtime). Km driven and vehicle type explain the rest.
-
-**Finding 6** — Logistic regression correctly classifies fuel type for the majority of individuals using only 4 features, with km/month and income as the strongest coefficients.
-
----
-
-## Requirements
+#### 1. Initialize the Database
 
 ```bash
-pip install numpy pandas matplotlib seaborn scipy scikit-learn
+python setup_database.py
 ```
 
-```bash
-python sa_fuel_analysis.py
+This will:
+- Create `sa_fuel.db` in the project root
+- Load the schema from `schema.sql`
+- Populate seed data from CSV files in the `data/` directory
+
+#### 2. Database Structure
+
+The database includes 5 tables:
+
+- **ses_profiles** — Socio-economic status classifications (Lower, Working, Middle, Upper)
+- **persons** — Respondent/participant information
+- **vehicles** — Vehicle ownership records
+- **fuel_records** — Monthly fuel consumption and spending data
+- **fuel_prices** — Provincial fuel prices by date
+
+### File Structure
+
+```
+├── schema.sql                    # Database schema (version controlled)
+├── setup_database.py             # Setup script
+├── data/
+│   ├── ses_profiles.csv         # SES classification seed data
+│   ├── persons.csv              # Respondent records
+│   ├── vehicles.csv             # Vehicle ownership data
+│   ├── fuel_records.csv         # Fuel consumption records
+│   └── fuel_prices.csv          # Regional fuel pricing data
+└── sa_fuel.db                   # Generated database (git ignored)
 ```
 
-**Output:** `sa_fuel_analysis.png` (160 DPI, 22×28 inch figure)
+### Querying the Database
 
----
+```python
+import sqlite3
 
-## Structure
+conn = sqlite3.connect('sa_fuel.db')
+cursor = conn.cursor()
+
+# Example: Get fuel spending by province
+cursor.execute('''
+    SELECT p.province, AVG(f.avg_monthly_spend_zar) as avg_spend
+    FROM fuel_records f
+    JOIN persons p ON f.person_id = p.person_id
+    GROUP BY p.province
+''')
+
+for row in cursor.fetchall():
+    print(row)
+
+conn.close()
+```
+
+### Modifying Data
+
+To update seed data:
+1. Edit the corresponding CSV file in the `data/` directory
+2. Run `python setup_database.py` to regenerate the database
+3. Commit the CSV changes (but not the `.db` file)
+
+### Database Relationships
 
 ```
-sa_fuel_analysis.py
-├── Section 1: Dataset construction + feature engineering
-│   ├── Fuel_Binary (Diesel=1)
-│   ├── SES_Score (ordinal)
-│   ├── Fuel_Pct_Income (FBI)
-│   └── Cost_Per_Km
-├── Section 2: Descriptive statistics
-├── Section 3: Six inferential statistical tests
-├── Section 4: Logistic regression + OLS + FBI + cost model
-├── Section 5: 10-panel matplotlib/seaborn dashboard
-└── Section 6: Written findings and interpretation
+ses_profiles (1) ──→ (many) persons
+    ↓
+  persons (1) ──→ (many) vehicles
+    ↓           ──→ (many) fuel_records
 ```
-Author:
-**Retshidistswe sebekedi**
-sebekediretshidisitswe@gmail.com
+
+### Notes
+
+- The `cost_per_km` field in `fuel_records` is automatically calculated as `GENERATED ALWAYS AS STORED`
+- Indexes are created on commonly queried fields for performance
+- The database uses `CHECK` constraints to enforce valid fuel types (Petrol/Diesel)

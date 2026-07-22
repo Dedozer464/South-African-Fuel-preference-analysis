@@ -1,0 +1,9 @@
+record_id,person_id,fuel_type,avg_monthly_spend_zar,km_per_month,drive_type,fuel_burden_pct
+1,1,Petrol,800,1600,Highway,5.33
+2,2,Petrol,1200,1000,City,2.67
+3,3,Petrol,650,1300,City,11.82
+4,4,Diesel,1800,2700,Rural,8.18
+5,1,Petrol,900,1500,City,6.00
+6,2,Diesel,1500,2000,Highway,3.33
+7,3,Diesel,700,1400,Rural,12.73
+8,4,Diesel,1650,2200,Mixed,7.50

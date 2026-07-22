@@ -1,0 +1,9 @@
+vehicle_id,person_id,make,model,segment,car_age_years,engine_size_cc,transmission
+1,1,Toyota,Etios,Sedan,5,1500,Manual
+2,2,Honda,Jazz,Hatchback,3,1300,Automatic
+3,3,Nissan,NP200,Light Commercial,7,1600,Manual
+4,4,Isuzu,D-Max,Bakkie,4,3000,Manual
+5,1,Datsun,Go,Hatchback,2,1200,Manual
+6,2,Ford,Ranger,Bakkie,6,3200,Automatic
+7,3,Toyota,Hilux,Bakkie,8,2700,Manual
+8,4,Land Rover,Defender 110,SUV/4x4,10,2400,Automatic

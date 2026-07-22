@@ -1,0 +1,5 @@
+person_id,full_name,age,gender,province,occupation,monthly_income,ses_id
+1,Sipho Mahlangu,28,Male,Gauteng,Uber Driver,15000,2
+2,Priya Naidoo,35,Female,KwaZulu-Natal,Pharmacist,45000,3
+3,Zanele Nkosi,42,Female,Mpumalanga,Domestic Worker,5500,1
+4,Johan Pretorius,55,Male,Free State,Farm Manager,22000,3

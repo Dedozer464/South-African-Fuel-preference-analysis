@@ -1,0 +1,6 @@
+# Database Files
+*.db
+*.db-journal
+sa_fuel-1.db.txt
+*.sqlite
+*.sqlite3

@@ -1,0 +1,17 @@
+price_id,fuel_type,province,price_per_litre,effective_date
+1,Diesel,Free State,20.85,2025-01
+2,Petrol,Free State,21.89,2025-01
+3,Diesel,Limpopo,20.92,2025-01
+4,Petrol,Limpopo,21.96,2025-01
+5,Diesel,Western Cape,21.05,2025-01
+6,Petrol,Western Cape,22.15,2025-01
+7,Diesel,Eastern Cape,21.12,2025-01
+8,Petrol,Eastern Cape,22.22,2025-01
+9,Diesel,Northern Cape,21.25,2025-01
+10,Petrol,Northern Cape,22.35,2025-01
+11,Diesel,Gauteng,20.75,2025-01
+12,Petrol,Gauteng,21.85,2025-01
+13,Diesel,KwaZulu-Natal,21.35,2025-01
+14,Petrol,KwaZulu-Natal,22.45,2025-01
+15,Diesel,Mpumalanga,21.05,2025-01
+16,Petrol,Mpumalanga,22.15,2025-01
